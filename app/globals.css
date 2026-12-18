@@ -125,7 +125,7 @@ h2 { font-size: clamp(40px, 5vw, 64px); }
 @media (max-width: 700px) {
   .wrap { padding-left: 20px; padding-right: 20px; }
   .hero { min-height: 560px; }
-  .hero-img { object-position: 32% 30%; }
+  .hero-img { object-position: 50% 30%; }
   .hero-nav, .hero-copy { padding-left: 20px; padding-right: 20px; }
   .nav-links { display: none; }
   .menu { display: block; }

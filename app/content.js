@@ -5,6 +5,8 @@ export const site = {
   name: "Elodie O'Sullivan",
   heroVideo: "/video/hero.mp4",
   heroPoster: "/video/hero-poster.jpg",
+  heroVideoMobile: "/video/hero-mobile.mp4",
+  heroPosterMobile: "/video/hero-mobile-poster.jpg",
   heroAlt: "Elodie O'Sullivan hitting and running the bases",
   intro: "Australian international with experience in Japan's top women's league and at two Women's Baseball World Cups. National champion,",
   introUnderline: "always chasing the next level",
