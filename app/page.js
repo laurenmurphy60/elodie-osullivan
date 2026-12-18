@@ -15,7 +15,7 @@ export default function Home() {
 
       <div className="top-band">
         <section id="top" className="hero">
-          <ParallaxHero src={site.heroImage} alt={site.heroAlt} />
+          <ParallaxHero video={site.heroVideo} poster={site.heroPoster} alt={site.heroAlt} />
           <div className="hero-shade" />
           <nav className="hero-nav">
             <a href="#top" className="brand">{site.name}</a>

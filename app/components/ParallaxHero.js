@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-// The hero photo drifts more slowly than the page as you scroll.
-export default function ParallaxHero({ src, alt }) {
-  const img = useRef(null);
+// Looping, silent hero video that drifts more slowly than the page as you scroll.
+// With "reduce motion" turned on, the video stays paused on its first frame and doesn't drift.
+export default function ParallaxHero({ video, poster, alt }) {
+  const el = useRef(null);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -11,14 +12,18 @@ export default function ParallaxHero({ src, alt }) {
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        if (img.current) img.current.style.transform = `translate3d(0, ${window.scrollY * 0.25}px, 0) scale(1.08)`;
+        if (el.current) el.current.style.transform = `translate3d(0, ${window.scrollY * 0.25}px, 0) scale(1.08)`;
       });
     };
-    const start = () => { window.addEventListener("scroll", onScroll, { passive: true }); onScroll(); };
+    const start = () => {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      el.current?.play().catch(() => {});
+    };
     const stop = () => {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
-      if (img.current) img.current.style.transform = "";
+      if (el.current) { el.current.pause(); el.current.style.transform = ""; }
     };
     const sync = () => (media.matches ? stop() : start());
     sync();
@@ -26,5 +31,7 @@ export default function ParallaxHero({ src, alt }) {
     return () => { stop(); media.removeEventListener("change", sync); };
   }, []);
 
-  return <img ref={img} className="hero-img" src={src} alt={alt} />;
+  return (
+    <video ref={el} className="hero-img" src={video} poster={poster} muted loop playsInline preload="auto" aria-label={alt} />
+  );
 }
