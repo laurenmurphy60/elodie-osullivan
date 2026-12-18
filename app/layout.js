@@ -6,7 +6,7 @@ const josefin = Josefin_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata = {
   title: "Elodie O'Sullivan | Baseball Player",
-  description: "Highlight reels and baseball resume for Elodie O'Sullivan.",
+  description: "Australian international baseball player. Highlight reels, baseball resume and contact details.",
 };
 
 export default function RootLayout({ children }) {

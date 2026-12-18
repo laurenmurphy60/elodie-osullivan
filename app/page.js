@@ -1,148 +1,143 @@
 import ParallaxHero from "./components/ParallaxHero";
-import { site, videos, profile, experience, numbers, timeline, highlights, press } from "./content";
+import { site, sponsors, featuredReel, reels, resumeIntro, timeline, stats, press } from "./content";
 
-function SectionHead({ num, kicker, title, children }) {
-  return (
-    <header className="section-head">
-      <p className="kicker"><span>{num}</span> {kicker}</p>
-      <h2>{title}<span className="dot">.</span></h2>
-      {children && <p className="lead">{children}</p>}
-    </header>
-  );
+const Label = ({ children }) => <p className="label">– {children}</p>;
+
+function Video({ embed, title }) {
+  if (embed) return <iframe src={embed} title={title} loading="lazy" allowFullScreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" />;
+  return <div className="video-empty">Video coming soon</div>;
 }
 
 export default function Home() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <nav className="nav">
-        <div className="container nav-inner">
-          <a href="#top" className="brand">{site.name}</a>
-          <div className="nav-links">
-            <a href="#highlights">Highlights</a>
-            <a href="#resume">Resume</a>
-            <a href="#media">Media</a>
-            <a href="#contact" className="btn btn-orange btn-sm">Get in touch</a>
-          </div>
-        </div>
-      </nav>
 
-      <ParallaxHero image={site.heroImage} name={site.name} tagline={site.tagline} intro={site.intro} />
+      <div className="top-band">
+        <section id="top" className="hero">
+          <ParallaxHero src={site.heroImage} alt={site.heroAlt} />
+          <div className="hero-shade" />
+          <nav className="hero-nav">
+            <a href="#top" className="brand">{site.name}</a>
+            <div className="nav-links">
+              <a href="#highlights">Highlights</a>
+              <a href="#resume">Resume</a>
+              <a href="#media">Media</a>
+              <a href="#contact" className="pill pill-light">Contact →</a>
+            </div>
+          </nav>
+          <div className="hero-copy">
+            <h1 className="label">– {site.name}</h1>
+            <p className="hero-intro">
+              {site.intro} <span className="underline">{site.introUnderline}</span>.
+            </p>
+          </div>
+        </section>
+
+        <section id="sponsors" className="sponsors" aria-labelledby="sponsors-title">
+          <p id="sponsors-title" className="label">Support &amp; sponsors</p>
+          <div className="logo-grid">
+            {sponsors.map((s, i) =>
+              s.logo ? (
+                <a key={i} className="logo" href={s.url || "#"} target="_blank" rel="noopener noreferrer">
+                  <img src={s.logo} alt={s.name} />
+                </a>
+              ) : (
+                <div key={i} className="logo logo-empty">Sponsor logo</div>
+              )
+            )}
+          </div>
+        </section>
+      </div>
 
       <main id="main">
-        <section id="highlights" className="section">
-          <div className="container">
-            <SectionHead num="01" kicker="Highlights" title="Watch her play">
-              Highlight reels from the field. New footage added each season.
-            </SectionHead>
-            <div className="video-grid">
-              {videos.map((v, i) => (
-                <article className={`video-card${i === 0 ? " featured" : ""}`} key={i}>
-                  <div className="video-frame">
-                    {v.embed ? (
-                      <iframe src={v.embed} title={v.title} loading="lazy" allowFullScreen
-                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" />
-                    ) : (
-                      <div className="video-placeholder"><span className="play" aria-hidden="true" />Video coming soon</div>
-                    )}
+        <section id="highlights" className="wrap section">
+          <div className="section-head">
+            <div><Label>Highlights</Label><h2>International highlights</h2></div>
+          </div>
+          <div className="reel-grid">
+            <article className="reel-featured">
+              {featuredReel.embed ? (
+                <Video embed={featuredReel.embed} title={featuredReel.title} />
+              ) : (
+                <>
+                  <p className="label label-faint">{featuredReel.meta}</p>
+                  <div className="reel-featured-foot">
+                    <h3>{featuredReel.title}</h3>
+                    <span className="pill pill-accent">▶ Play reel</span>
                   </div>
-                  <h3>{v.title}</h3>
-                  <p className="muted">{v.meta}</p>
-                </article>
-              ))}
+                </>
+              )}
+            </article>
+            {reels.map((r) => (
+              <article key={r.title} className="reel">
+                <div className="reel-frame"><Video embed={r.embed} title={r.title} /></div>
+                <div className="reel-foot"><h3>{r.title}</h3><span className="pill">{r.year} →</span></div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="wrap contact">
+          <div className="contact-row">
+            <div className="contact-label"><Label>Get in touch</Label></div>
+            <h2>For recruiting, sponsorship, media or coaching enquiries, please reach out directly</h2>
+            <div>
+              <p className="label label-muted">Email</p>
+              <a className="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
             </div>
           </div>
         </section>
 
-        <section id="resume" className="section section-white">
-          <div className="container">
-            <SectionHead num="02" kicker="Baseball resume" title="On the field">
-              [A short paragraph on her playing career so far — where she has played and what she brings to a team.]
-            </SectionHead>
+        <section id="resume" className="resume">
+          <div className="wrap section">
+            <Label>Baseball resume</Label>
+            <h2>On the field.</h2>
+            <p className="resume-intro">{resumeIntro}</p>
 
-            <div className="resume-top">
-              <dl className="profile">
-                {profile.map((p) => (
-                  <div key={p.label}><dt>{p.label}</dt><dd>{p.value}</dd></div>
-                ))}
-              </dl>
-              <div>
-                <h3 className="sub">Professional experience</h3>
-                <ul className="experience">
-                  {experience.map((e) => (
-                    <li key={e.country}><span className="tag">{e.country}</span>{e.teams}</li>
-                  ))}
-                </ul>
-                <h3 className="sub">Career numbers</h3>
-                <div className="numbers">
-                  {numbers.map((n) => (
-                    <div key={n.label}><strong>{n.value}</strong><span>{n.label}</span></div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <h3 className="sub sub-lg">The journey</h3>
-            <ol className="timeline">
+            <h3 className="sub">The journey</h3>
+            <div className="timeline">
               {timeline.map((t, i) => (
-                <li key={i}>
-                  <p className="tl-meta">{t.years} · <span>{t.country}</span></p>
+                <div key={i} className="tl-row">
+                  <p className="tl-years">{t.years}</p>
                   <h4>{t.team}</h4>
-                  {t.note && <p className="muted">{t.note}</p>}
-                </li>
+                  <p className="tl-note">{t.note}</p>
+                  <span className="tl-tag">{t.country}</span>
+                </div>
               ))}
-            </ol>
+            </div>
 
-            <h3 className="sub sub-lg">Career highlights</h3>
-            <div className="highlight-grid">
-              {highlights.map((h, i) => (
-                <article key={i} className="highlight">
-                  <span className="badge">{h.badge}</span>
-                  <h4>{h.title}</h4>
-                  <p className="muted">{h.sub}</p>
-                </article>
+            <div className="stats">
+              {stats.map((s) => (
+                <div key={s.label} className="stat"><p className="stat-value">{s.value}</p><p>{s.label}</p></div>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="media" className="section">
-          <div className="container">
-            <SectionHead num="03" kicker="In the media" title="Press & podcasts" />
-            <div className="press-list">
-              {press.map((p, i) => (
-                <a key={i} className="press" href={p.url} target="_blank" rel="noopener noreferrer">
-                  <span className="tag">{p.type}</span>
-                  <div>
-                    <h4>{p.title}</h4>
-                    <p className="muted small">{p.source}</p>
-                    <p>{p.blurb}</p>
-                  </div>
-                  <span className="arrow" aria-hidden="true">→</span>
-                </a>
-              ))}
-            </div>
+        <section id="media" className="wrap section">
+          <Label>In the media</Label>
+          <h2 className="media-title">Press &amp; podcasts.</h2>
+          <div className="press">
+            {press.map((p, i) => (
+              <a key={i} className="press-row" href={p.url} target="_blank" rel="noopener noreferrer">
+                <p className="press-meta">{p.meta}</p>
+                <div className="press-body"><h4>{p.title}</h4><p>{p.source}</p></div>
+                <span className="pill">Read →</span>
+              </a>
+            ))}
           </div>
         </section>
       </main>
 
-      <footer id="contact" className="footer">
-        <div className="container footer-inner">
-          <div>
-            <p className="brand brand-lg">{site.name}</p>
-            <p>{site.tagline}. Always working towards the next level.</p>
-          </div>
-          <div>
-            <h2>Enquiries</h2>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          </div>
-          <div>
-            <h2>Social</h2>
-            <a href={site.instagramUrl}>{site.instagram}</a>
-          </div>
+      <footer className="footer">
+        <div className="footer-card">
+          <p className="copyright">© {new Date().getFullYear()} {site.name}</p>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.instagramUrl}>{site.instagram}</a>
         </div>
-        <p className="container copyright">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
       </footer>
+      <div className="bottom-band" aria-hidden="true" />
     </>
   );
 }
