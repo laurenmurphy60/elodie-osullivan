@@ -1,4 +1,5 @@
 import ParallaxHero from "./components/ParallaxHero";
+import MobileMenu from "./components/MobileMenu";
 import { site, sponsors, featuredReel, reels, resumeIntro, timeline, stats, press } from "./content";
 
 const Label = ({ children }) => <p className="label">– {children}</p>;
@@ -25,6 +26,7 @@ export default function Home() {
               <a href="#media">Media</a>
               <a href="#contact" className="pill pill-light">Contact →</a>
             </div>
+            <MobileMenu links={[["#highlights", "Highlights"], ["#resume", "Resume"], ["#media", "Media"], ["#contact", "Contact"]]} />
           </nav>
           <div className="hero-copy">
             <h1 className="label">– {site.name}</h1>

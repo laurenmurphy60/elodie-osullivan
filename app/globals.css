@@ -115,13 +115,36 @@ h2 { font-size: clamp(40px, 5vw, 64px); }
 .footer-card a:hover { color: var(--muted); }
 .copyright { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .bottom-band { background: var(--accent); height: 16px; }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; cursor: pointer; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 10; min-width: 190px; background: var(--bg); border-radius: 16px; padding: 8px; box-shadow: 0 12px 30px rgba(20,22,35,.25); display: flex; flex-direction: column; }
+.menu-panel a { color: var(--ink); text-decoration: none; font-size: 18px; padding: 12px 14px; border-radius: 10px; }
+.menu-panel a:hover, .menu-panel a:focus-visible { background: var(--card); }
 
 @media (max-width: 700px) {
   .wrap { padding-left: 20px; padding-right: 20px; }
   .hero { min-height: 560px; }
   .hero-img { object-position: 32% 30%; }
   .hero-nav, .hero-copy { padding-left: 20px; padding-right: 20px; }
-  .nav-links a:not(.pill) { display: none; }
+  .nav-links { display: none; }
+  .menu { display: block; }
+  .hero-nav { flex-wrap: nowrap; padding-top: 20px; padding-bottom: 20px; }
+  .brand { font-size: 24px; }
+  .section, #highlights { padding-top: 56px; padding-bottom: 56px; }
+  .resume-intro { margin-bottom: 44px; }
+  .timeline { margin-bottom: 48px; }
+  .media-title { margin-bottom: 28px; }
+  .contact { padding-top: 16px; padding-bottom: 64px; }
+  .section-head { margin-bottom: 32px; }
+  .logo-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .logo { padding: 8px; }
+  .logo-empty { font-size: 10px; letter-spacing: .08em; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { padding: 18px 16px; font-size: 14px; }
+  .stat-value { font-size: 40px; }
+  .contact-email, .footer-card a { display: inline-block; padding: 10px 0; }
+  .footer-card { gap: 2px; padding-top: 40px; }
   .reel-featured { aspect-ratio: auto; min-height: 260px; }
   .sponsors { padding: 22px 20px; }
 }
